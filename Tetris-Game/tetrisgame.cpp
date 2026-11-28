@@ -93,3 +93,20 @@ void readEvents(sf::RenderWindow& gameWindow) {
         }
     }
 }
+
+// drawText / drawBlock
+
+void drawText(sf::RenderWindow& gameWindow, string str, float x, float y, int size, sf::Color textColor) {
+    sf::Text text(fnt, str, size);
+    text.setFillColor(textColor);
+    text.setPosition({ x, y });
+    gameWindow.draw(text);
+}
+
+// one square, 2 pixels smaller than the cell so the board shows
+void drawBlock(sf::RenderWindow& gameWindow, float x, float y, float size, sf::Color blockColor) {
+    sf::RectangleShape squareShape({ size - 2, size - 2 });
+    squareShape.setFillColor(blockColor);
+    squareShape.setPosition({ x + 1, y + 1 });
+    gameWindow.draw(squareShape);
+}
