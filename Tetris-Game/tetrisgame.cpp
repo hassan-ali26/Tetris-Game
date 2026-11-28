@@ -49,6 +49,15 @@ char   lastkey = 0;
 int    pick = newgame;
 string msg = "";
 
+// a new level every 10 lines; every level the piece falls
+// Used by lockPiece (after clearing lines) and by loadGame.
+
+void updateLevel() {
+    lvl = 1 + lines / 10;
+    speed = 35 - (lvl) * 5;      //from this 30 - (lvl - 1) * 5
+    if (speed < 5) speed = 5;
+}
+
 //read pieces.txt into pieces[7][4][4]
 
 bool loadPieces() {
@@ -125,3 +134,4 @@ void drawBoard(sf::RenderWindow& gameWindow) {
         for (int c = 0; c < cols; c++)
             drawBlock(gameWindow, boardx + c * cell, boardy + r * cell, cell, colors[board[r][c]]);
 }
+
