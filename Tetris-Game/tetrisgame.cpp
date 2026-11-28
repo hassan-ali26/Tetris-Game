@@ -110,3 +110,18 @@ void drawBlock(sf::RenderWindow& gameWindow, float x, float y, float size, sf::C
     squareShape.setPosition({ x + 1, y + 1 });
     gameWindow.draw(squareShape);
 }
+
+// border, then every cell with two nested loops
+
+void drawBoard(sf::RenderWindow& gameWindow) {
+    sf::RectangleShape boardFrame({ cols * cell, rows * cell });
+    boardFrame.setPosition({ boardx, boardy });
+    boardFrame.setFillColor(sf::Color::Transparent);
+    boardFrame.setOutlineThickness(2);
+    boardFrame.setOutlineColor(sf::Color(120, 120, 180));
+    gameWindow.draw(boardFrame);
+
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++)
+            drawBlock(gameWindow, boardx + c * cell, boardy + r * cell, cell, colors[board[r][c]]);
+}
