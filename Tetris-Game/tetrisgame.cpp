@@ -33,3 +33,21 @@ bool dead = false;
 
 int  pts = 0, lines = 0, lvl = 1;
 int  state = menuscr;
+
+//read pieces.txt into pieces[7][4][4]
+
+bool loadPieces() {
+    ifstream fin("pieces.txt");
+    if (!fin) return false;                        //file is missing
+
+    int pieceCount;
+    fin >> pieceCount;
+    if (pieceCount != 7) return false;
+
+    for (int p = 0; p < 7; p++)
+        for (int r = 0; r < 4; r++)
+            for (int c = 0; c < 4; c++)
+                fin >> pieces[p][r][c];
+
+    return !fin.fail();                            //if the file was too short
+}
