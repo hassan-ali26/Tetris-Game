@@ -34,6 +34,21 @@ bool dead = false;
 int  pts = 0, lines = 0, lvl = 1;
 int  state = menuscr;
 
+//Only for draw and input
+sf::Color colors[8] = { sf::Color(25, 25, 45),   // 0: empty cell
+                        sf::Color::Cyan,         // 1: I
+                        sf::Color::Yellow,       // 2: O
+                        sf::Color(170, 90, 255), // 3: T (purple)
+                        sf::Color::Green,        // 4: S
+                        sf::Color::Red,          // 5: Z
+                        sf::Color::Blue,         // 6: J
+                        sf::Color(255, 150, 0) };// 7: L (orange)
+sf::Font fnt;
+bool   loaded = false;     // false if pieces.txt could not be read
+char   lastkey = 0;
+int    pick = newgame;
+string msg = "";
+
 //read pieces.txt into pieces[7][4][4]
 
 bool loadPieces() {
