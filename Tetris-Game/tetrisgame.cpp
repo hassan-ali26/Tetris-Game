@@ -66,3 +66,30 @@ bool loadPieces() {
 
     return !fin.fail();                            //if the file was too short
 }
+
+//read the window events and keep the pressed key in lastkey
+
+void readEvents(sf::RenderWindow& gameWindow) {
+    lastkey = 0;
+    while (const optional windowEvent = gameWindow.pollEvent()) {
+        if (windowEvent->is<sf::Event::Closed>())
+            gameWindow.close();                        // X ends the program
+        else if (const auto* key = windowEvent->getIf<sf::Event::KeyPressed>()) {
+            sf::Keyboard::Key k = key->code;
+            if (k == sf::Keyboard::Key::Left || k == sf::Keyboard::Key::A)
+                lastkey = 'L';
+            else if (k == sf::Keyboard::Key::Right || k == sf::Keyboard::Key::D)
+                lastkey = 'R';
+            else if (k == sf::Keyboard::Key::Down || k == sf::Keyboard::Key::S)
+                lastkey = 'D';
+            else if (k == sf::Keyboard::Key::Up || k == sf::Keyboard::Key::W)
+                lastkey = 'U';
+            else if (k == sf::Keyboard::Key::Space)
+                lastkey = ' ';
+            else if (k == sf::Keyboard::Key::Enter)
+                lastkey = 'E';
+            else if (k == sf::Keyboard::Key::Escape)
+                lastkey = 'X';
+        }
+    }
+}
