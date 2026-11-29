@@ -58,22 +58,7 @@ void updateLevel() {
     if (speed < 5) speed = 5;
 }
 
-// Would this shape fit with its 4x4 box at (row, col)?
-// Only reads data, never changes anything.
 
-bool canPlace(char s[4][4], int row, int col) {
-    for (int r = 0; r < 4; r++)
-        for (int c = 0; c < 4; c++) {
-            if (s[r][c] != '#') continue;          // empty part of the box
-            int br = row + r;                      // board position of this block
-            int bc = col + c;
-            if (bc < 0 || bc >= cols || br >= rows)
-                return false;                      // outside the walls or floor
-            if (board[br][bc] != 0)
-                return false;                      // already a locked block
-        }
-    return true;
-}
 
 
 //read pieces.txt into pieces[7][4][4]
