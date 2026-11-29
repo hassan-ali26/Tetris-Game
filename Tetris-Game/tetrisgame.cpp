@@ -98,6 +98,21 @@ void rotatePiece() {
     }
 }
 
+//'L' left, 'R' right, 'D' down, 'U' rotate, ' ' hard drop
+
+void handleKey(char key) {
+    if (key == 'L' && canPlace(shape, prow, pcol - 1))
+        pcol--;
+    else if (key == 'R' && canPlace(shape, prow, pcol + 1))
+        pcol++;
+    else if (key == 'D' && canPlace(shape, prow + 1, pcol))
+        prow++;
+    else if (key == 'U')
+        rotatePiece();
+    else if (key == ' ')
+        hardDrop();
+}
+
 //read pieces.txt into pieces[7][4][4]
 
 bool loadPieces() {
