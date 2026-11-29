@@ -96,6 +96,17 @@ void spawnPiece() {
         dead = true;                           // no space for new piece
 }
 
+//copy the piece's blocks into the board and start the next piece
+
+void lockPiece() {
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            if (shape[r][c] == '#')
+                board[prow + r][pcol + c] = shapeid + 1;
+    clearLines();                  // INTEGRATION: Owner C's function (not in B's file)
+    spawnPiece();
+}
+
 //rotate 90 degrees clockwise into a copy, keep it only if it fits
 
 void rotatePiece() {
