@@ -83,6 +83,21 @@ void loadShape(int n) {
             shape[r][c] = pieces[n][r][c];
 }
 
+//rotate 90 degrees clockwise into a copy, keep it only if it fits
+
+void rotatePiece() {
+    char temp[4][4];
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            temp[r][c] = shape[3 - c][r];
+
+    if (canPlace(temp, prow, pcol)) {
+        for (int r = 0; r < 4; r++)
+            for (int c = 0; c < 4; c++)
+                shape[r][c] = temp[r][c];
+    }
+}
+
 //read pieces.txt into pieces[7][4][4]
 
 bool loadPieces() {
