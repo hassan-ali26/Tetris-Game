@@ -175,3 +175,13 @@ void drawBoard(sf::RenderWindow& gameWindow) {
             drawBlock(gameWindow, boardx + c * cell, boardy + r * cell, cell, colors[board[r][c]]);
 }
 
+// drawPiece: the falling piece on top of the board
+
+void drawPiece(sf::RenderWindow& gameWindow) {
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            if (shape[r][c] == '#')
+                drawBlock(gameWindow, boardx + (pcol + c) * cell,
+                          boardy + (prow + r) * cell, cell, colors[shapeid + 1]);
+}
+
