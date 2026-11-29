@@ -83,6 +83,19 @@ void loadShape(int n) {
             shape[r][c] = pieces[n][r][c];
 }
 
+// spawnPiece: next piece becomes shaperent, pick a new next, start at top middle
+
+void spawnPiece() {
+    shapeid = nextid;
+    nextid = rand() % 7;
+    loadShape(shapeid);
+    prow = 0;
+    pcol = 3;
+
+    if (!canPlace(shape, prow, pcol))
+        dead = true;                           // no space for new piece
+}
+
 //rotate 90 degrees clockwise into a copy, keep it only if it fits
 
 void rotatePiece() {
