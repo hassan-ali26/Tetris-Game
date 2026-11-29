@@ -75,6 +75,13 @@ bool canPlace(char s[4][4], int row, int col) {
     return true;
 }
 
+//copy piece n's design into the live shape
+
+void loadShape(int n) {
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            shape[r][c] = pieces[n][r][c];
+}
 
 //read pieces.txt into pieces[7][4][4]
 
