@@ -116,6 +116,22 @@ bool loadPieces() {
     return !fin.fail();                            //if the file was too short
 }
 
+// startNewGame: score 0, lines 0, level 1, empty board, first piece
+
+void startNewGame() {
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++)
+            board[r][c] = 0;
+    pts = 0;
+    lines = 0;
+    lvl = 1;
+    f_counter = 0;
+    dead = false;
+    nextid = rand() % 7;
+    state = playscr;
+    spawnPiece();
+}
+
 //read the window events and keep the pressed key in lastkey
 
 void readEvents(sf::RenderWindow& gameWindow) {
