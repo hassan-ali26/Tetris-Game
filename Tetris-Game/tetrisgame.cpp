@@ -199,6 +199,15 @@ void rotatePiece() {
     }
 }
 
+// hardDrop (Space): fall as far as possible, then lock at once
+
+void hardDrop() {
+    while (canPlace(shape, prow + 1, pcol))
+        prow++;
+    f_counter = 0;                              // new piece does not fall instantly
+    lockPiece();
+}
+
 //'L' left, 'R' right, 'D' down, 'U' rotate, ' ' hard drop
 
 void handleKey(char key) {
