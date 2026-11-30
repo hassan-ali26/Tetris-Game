@@ -85,6 +85,10 @@ int clearLines() {
             r--;                               // not full: go one row up
     }
 
+    int lineScoreTable[5] = { 0, 100, 300, 500, 800 }; // points for 0, 1, 2, 3, 4 rows
+    pts += lineScoreTable[rowsRemoved];
+    lines += rowsRemoved;
+
     return rowsRemoved;
 }
 
