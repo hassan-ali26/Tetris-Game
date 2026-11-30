@@ -132,6 +132,14 @@ void startNewGame() {
     spawnPiece();
 }
 
+//B's code says the game is over (a new piece does not fit)
+
+void endGame() {
+    dead = false;
+    state = overscr;
+    clearSaveFile();               //finished game cannot continue
+}
+
 //read the window events and keep the pressed key in lastkey
 
 void readEvents(sf::RenderWindow& gameWindow) {
@@ -217,3 +225,4 @@ void drawMenu(sf::RenderWindow& gameWindow) {
     drawText(gameWindow, msg, 170, 460, 24, sf::Color::Red);
     drawText(gameWindow, "Up / Down to choose, Enter to select", 110, 580, 16, sf::Color(125, 145, 175));
 }
+
