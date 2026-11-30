@@ -201,3 +201,19 @@ void drawPiece(sf::RenderWindow& gameWindow) {
                           boardy + (prow + r) * cell, cell, colors[shapeid + 1]);
 }
 
+//New Game, Continue, Exit
+
+void drawMenu(sf::RenderWindow& gameWindow) {
+    drawText(gameWindow, "TETRIS", 140, 110, 64, sf::Color(45, 225, 175));
+
+    string menuLabels[3] = { "New Game", "Continue", "Exit" };
+    for (int i = 0; i < 3; i++) {
+        if (i == pick)
+            drawText(gameWindow, "~> " + menuLabels[i], 170, 260 + i * 60, 32, sf::Color(225, 110, 80));
+        else
+            drawText(gameWindow, "  " + menuLabels[i], 170, 260 + i * 60, 32, sf::Color::White);
+    }
+
+    drawText(gameWindow, msg, 170, 460, 24, sf::Color::Red);
+    drawText(gameWindow, "Up / Down to choose, Enter to select", 110, 580, 16, sf::Color(125, 145, 175));
+}
