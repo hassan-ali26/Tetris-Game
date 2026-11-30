@@ -185,6 +185,34 @@ void handleMenuInput(sf::RenderWindow& gameWindow) {
     }
 }
 
+// handleInput: the input step of the game loop. Each state does its own work.
+
+void handleInput(sf::RenderWindow& gameWindow) {
+    readEvents(gameWindow);
+    if (!loaded) return;
+
+    switch (state) {
+    case menuscr:
+        handleMenuInput(gameWindow);
+        break;
+    case playscr:
+        if (lastkey == 'X') {
+            saveGame();
+            msg = "";
+            state = menuscr;
+        }
+        else if (lastkey != 0)
+            handleKey(lastkey);                 // B's move, rotate, drop
+        break;
+    case overscr:
+        if (lastkey == 'E') {
+            msg = "";
+            state = menuscr;
+        }
+        break;
+    }
+}
+
 // drawText / drawBlock
 
 void drawText(sf::RenderWindow& gameWindow, string str, float x, float y, int size, sf::Color textColor) {
