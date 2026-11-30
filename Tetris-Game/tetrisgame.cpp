@@ -91,6 +91,21 @@ int clearLines() {
 
     return rowsRemoved;
 }
+ 
+void saveGame() {
+    ofstream fout("savegame.txt");
+    if (!fout) return;
+
+    fout << pts << " " << lines << " " << lvl << "\n";
+    fout << nextid << "\n";
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            fout << board[r][c];
+            if (c < cols - 1) fout << " ";
+        }
+        fout << "\n";
+    }
+}
 
 // canPlace: would this shape fit with its 4x4 box at (row, col)?
 // Only reads data, never changes anything.
