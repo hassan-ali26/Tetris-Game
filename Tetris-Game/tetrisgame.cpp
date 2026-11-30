@@ -167,6 +167,24 @@ void readEvents(sf::RenderWindow& gameWindow) {
     }
 }
 
+//Up/Down choose, Enter selects
+
+void handleMenuInput(sf::RenderWindow& gameWindow) {
+    if (lastkey == 'U') {
+        pick = (pick + 2) % 3;
+        msg = "";
+    }
+    else if (lastkey == 'D') {
+        pick = (pick + 1) % 3;
+        msg = "";
+    }
+    else if (lastkey == 'E') {
+        if (pick == newgame) startNewGame();
+        else if (pick == cont) continueGame();
+        else gameWindow.close();
+    }
+}
+
 // drawText / drawBlock
 
 void drawText(sf::RenderWindow& gameWindow, string str, float x, float y, int size, sf::Color textColor) {
