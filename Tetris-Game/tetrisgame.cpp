@@ -231,6 +231,20 @@ void handleKey(char key) {
         hardDrop();
 }
 
+//call once per frame. Every speed frames the piece drops
+//one row, or locks if it cannot move down.
+
+void updateFalling() {
+    f_counter++;
+    if (f_counter >= speed) {
+        f_counter = 0;
+        if (canPlace(shape, prow + 1, pcol))
+            prow++;
+        else
+            lockPiece();
+    }
+}
+
 //read pieces.txt into pieces[7][4][4]
 
 bool loadPieces() {
