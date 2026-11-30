@@ -258,6 +258,19 @@ void startNewGame() {
     spawnPiece();
 }
 
+//load the saved game, or show "No saved game"
+
+void continueGame() {
+    if (!loadGame()) {
+        msg = "No saved game";
+        return;
+    }
+    f_counter = 0;
+    dead = false;
+    state = playscr;
+    spawnPiece();                  // the saved next piece starts falling
+}
+
 //B's code says the game is over (a new piece does not fit)
 
 void endGame() {
