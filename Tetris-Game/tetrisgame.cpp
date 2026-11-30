@@ -412,6 +412,14 @@ void drawMenu(sf::RenderWindow& gameWindow) {
     drawText(gameWindow, "Up / Down to choose, Enter to select", 110, 580, 16, sf::Color(125, 145, 175));
 }
 
+//message, final score and "Press Enter"
+
+void drawGameOver(sf::RenderWindow& gameWindow) {
+    drawText(gameWindow, "GAME OVER", 110, 200, 56, sf::Color::Red);
+    drawText(gameWindow, "Final score: " + to_string(pts), 150, 290, 30, sf::Color::White);
+    drawText(gameWindow, "Press Enter", 190, 350, 24, sf::Color::Yellow);
+}
+
 // drawGame: the draw step of the game loop
 
 void drawGame(sf::RenderWindow& gameWindow) {
