@@ -107,6 +107,7 @@ void saveGame() {
     }
 }
 
+
 // loadGame Continue. Read savegame.txt back. Return false if there is no saved game.
 
 bool loadGame() {
@@ -133,6 +134,12 @@ bool loadGame() {
             board[r][c] = temp[r][c];
     updateLevel();                             // set speed from the level
     return true;
+}
+
+//when a game ends, empty savegame.txt
+
+void clearSaveFile() {
+    ofstream fout("savegame.txt");             // opening for writing empties the file
 }
 
 // canPlace: would this shape fit with its 4x4 box at (row, col)?
