@@ -213,6 +213,20 @@ void handleInput(sf::RenderWindow& gameWindow) {
     }
 }
 
+//the update step of the game loop
+
+void updateGame() {
+    if (!loaded) return;
+
+    switch (state) {
+    case playscr:
+        updateFalling();                           // B's function
+        if (dead)                              // B says: a new piece does not fit
+            endGame();
+        break;
+    }
+}
+
 // drawText / drawBlock
 
 void drawText(sf::RenderWindow& gameWindow, string str, float x, float y, int size, sf::Color textColor) {
