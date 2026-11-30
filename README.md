@@ -16,3 +16,19 @@ A Tetris game in C++ with SFML 3.
 - Arrows / WASD: move and rotate
 - Space: hard drop
 - Esc: save and go to the menu
+
+## Features
+- 7 pieces read from pieces.txt
+- Move, rotate, hard drop
+- Line clearing and scoring
+- Levels (speed increases)
+- Save and Continue
+- Menu and Game Over screen
+
+## Files
+- tetrisgame.cpp: the whole game
+- pieces.txt: the 7 piece pieces
+- savegame.txt: created by the game
+
+## AI help
+AI helped with: window setup, drawing or graphics, and key reading. The game logic was written by the team.
