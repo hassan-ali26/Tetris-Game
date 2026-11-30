@@ -58,6 +58,36 @@ void updateLevel() {
     if (speed < 5) speed = 5;
 }
 
+// clearLines: after every lock, remove the full rows (all 10 cells not 0).
+// Go from the bottom row up, and check the same row again after a removal.
+
+int clearLines() {
+    int rowsRemoved = 0;
+    int r = rows - 1;                          // start at the bottom row
+
+    while (r >= 0) {
+        bool full = true;                      
+        for (int c = 0; c < cols; c++)
+            if (board[r][c] == 0) {
+                full = false;
+                break;
+            }
+
+        if (full) {
+            for (int rr = r; rr > 0; rr--)     // every row above moves down by one
+                for (int c = 0; c < cols; c++)
+                    board[rr][c] = board[rr - 1][c];
+            for (int c = 0; c < cols; c++)     // the top row becomes empty
+                board[0][c] = 0;
+            rowsRemoved++;                         
+        }
+        else
+            r--;                               // not full: go one row up
+    }
+
+    return rowsRemoved;
+}
+
 // canPlace: would this shape fit with its 4x4 box at (row, col)?
 // Only reads data, never changes anything.
 
