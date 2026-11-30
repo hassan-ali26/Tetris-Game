@@ -272,3 +272,30 @@ void drawMenu(sf::RenderWindow& gameWindow) {
     drawText(gameWindow, "Up / Down to choose, Enter to select", 110, 580, 16, sf::Color(125, 145, 175));
 }
 
+// drawGame: the draw step of the game loop
+
+void drawGame(sf::RenderWindow& gameWindow) {
+    gameWindow.clear(sf::Color(15, 15, 30));
+
+    if (!loaded) {                               //if pieces.txt is missing
+        drawText(gameWindow, "ERROR", 180, 200, 48, sf::Color::Red);
+        drawText(gameWindow, "Could not read pieces.txt", 120, 280, 24, sf::Color::White);
+    }
+    else {
+        switch (state) {
+        case menuscr:
+            drawMenu(gameWindow);
+            break;
+        case playscr:
+            drawBoard(gameWindow);
+            drawPiece(gameWindow);
+            drawSidePanel(gameWindow);
+            break;
+        case overscr:
+            drawGameOver(gameWindow);
+            break;
+        }
+    }
+
+    gameWindow.display();
+}
