@@ -1,4 +1,4 @@
-#include <SFML/Graphics.hpp>
+#include <SFML/Graphics.hpp>            //Owner A
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
@@ -57,6 +57,8 @@ void updateLevel() {
     speed = 35 - (lvl) * 5;      //from this 30 - (lvl - 1) * 5
     if (speed < 5) speed = 5;
 }
+
+//Owner C
 
 // clearLines: after every lock, remove the full rows (all 10 cells not 0).
 // Go from the bottom row up, and check the same row again after a removal.
@@ -138,9 +140,11 @@ bool loadGame() {
 
 //when a game ends, empty savegame.txt
 
-void clearSaveFile() {
+void clearSaveFile() {                         // Owner A
     ofstream fout("savegame.txt");             // opening for writing empties the file
 }
+
+//Owner B
 
 // canPlace: would this shape fit with its 4x4 box at (row, col)?
 // Only reads data, never changes anything.
@@ -209,7 +213,7 @@ void rotatePiece() {
 
 // hardDrop (Space): fall as far as possible, then lock at once
 
-void hardDrop() {
+void hardDrop() {                                // Owner A
     while (canPlace(shape, prow + 1, pcol))
         prow++;
     f_counter = 0;                              // new piece does not fall instantly
@@ -244,6 +248,9 @@ void updateFalling() {
             lockPiece();
     }
 }
+
+
+//Owner A
 
 //read pieces.txt into pieces[7][4][4]
 
