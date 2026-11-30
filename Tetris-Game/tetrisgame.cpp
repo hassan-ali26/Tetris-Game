@@ -180,7 +180,8 @@ void lockPiece() {
         for (int c = 0; c < 4; c++)
             if (shape[r][c] == '#')
                 board[prow + r][pcol + c] = shapeid + 1;
-    clearLines();                  // INTEGRATION: Owner C's function (not in B's file)
+    clearLines();  
+    updateLevel();                 // levels and speed
     spawnPiece();
 }
 
