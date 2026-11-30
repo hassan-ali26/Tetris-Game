@@ -429,6 +429,38 @@ void drawPiece(sf::RenderWindow& gameWindow) {
                           boardy + (prow + r) * cell, cell, colors[shapeid + 1]);
 }
 
+// drawSidePanel: score, lines, level and the next piece
+
+void drawSidePanel(sf::RenderWindow& gameWindow) {
+    sf::RectangleShape infoPanel({ 160, rows * cell });
+    infoPanel.setPosition({ 340, boardy });
+    infoPanel.setFillColor(sf::Color(25, 25, 45));
+    gameWindow.draw(infoPanel);
+
+    sf::Color gray(150, 150, 200);
+    drawText(gameWindow, "SCORE", 356, 40, 16, gray);
+    drawText(gameWindow, to_string(pts), 356, 62, 26, sf::Color::White);
+    drawText(gameWindow, "LINES", 356, 115, 16, gray);
+    drawText(gameWindow, to_string(lines), 356, 137, 26, sf::Color::White);
+    drawText(gameWindow, "LEVEL", 356, 190, 16, gray);
+    drawText(gameWindow, to_string(lvl), 356, 212, 26, sf::Color::White);
+
+    drawText(gameWindow, "NEXT", 356, 275, 16, gray);
+    sf::RectangleShape box({ 100, 100 });          // box for the next piece
+    box.setPosition({ 360, 300 });
+    box.setFillColor(sf::Color(15, 15, 30));
+    gameWindow.draw(box);
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            if (pieces[nextid][r][c] == '#')
+                drawBlock(gameWindow, 370 + c * 20, 310 + r * 20, 20, colors[nextid + 1]);
+
+    drawText(gameWindow, "Arrows / WASD: move", 356, 520, 12, gray);
+    drawText(gameWindow, "Up / W: rotate", 356, 540, 12, gray);
+    drawText(gameWindow, "Space: hard drop", 356, 560, 12, gray);
+    drawText(gameWindow, "Esc: save and menu", 356, 580, 12, gray);
+}
+
 //New Game, Continue, Exit
 
 void drawMenu(sf::RenderWindow& gameWindow) {
