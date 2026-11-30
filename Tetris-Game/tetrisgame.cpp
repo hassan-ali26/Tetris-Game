@@ -299,3 +299,26 @@ void drawGame(sf::RenderWindow& gameWindow) {
 
     gameWindow.display();
 }
+
+
+//window, then the game loop: input, update, draw
+
+int main() {
+    srand((unsigned)time(0));
+
+    sf::RenderWindow gameWindow(sf::VideoMode({ 520, 640 }), "Tetris");
+    gameWindow.setFramerateLimit(60);                  // same speed on every laptop
+
+    if (!fnt.openFromFile("C:/Windows/Fonts/arial.ttf") && !fnt.openFromFile("arial.ttf")) {
+        cout << "Could not load a font. Copy arial.ttf next to the code.\n";
+        return 1;
+    }
+    loaded = loadPieces();
+
+    while (gameWindow.isOpen()) {
+        handleInput(gameWindow);
+        updateGame();
+        drawGame(gameWindow);
+    }
+    return 0;
+}
